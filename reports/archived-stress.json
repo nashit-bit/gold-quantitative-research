@@ -1,0 +1,16 @@
+{
+  "severe_execution_cost_stress": {
+    "effective_spread_usd": 0.7,
+    "commission_usd_per_oz_round_trip": 0.1,
+    "trades": 3897.0,
+    "avg_r": 0.12010291055221464,
+    "profit_factor": 1.248690801669446,
+    "total_r": 468.0410424219805,
+    "max_dd_pct_at_0_85_risk": -34.38286634523312
+  },
+  "gap_exposure": {
+    "exposed_trade_count": 29,
+    "stressed_total_r": 755.1444189090457
+  },
+  "interpretation": "Archived aggregate research outcomes only; full price-level replays are not included. The severe execution scenario failed its historical drawdown gate."
+}

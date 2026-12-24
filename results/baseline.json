@@ -1,0 +1,19 @@
+{
+  "ledger_sha256": "5f693ab229b10d43931184031694a61de9af7479fe236065936e2efde87aa17b",
+  "period_start": "2010-06-06",
+  "period_end_exclusive": "2026-07-01",
+  "annualization_years": 16.0684462696783,
+  "baseline": {
+    "trades": 3911,
+    "net_r": 796.3292403069291,
+    "mean_r": 0.2036126924845127,
+    "win_rate_pct": 51.649194579391455,
+    "profit_factor": 1.4477519673861885,
+    "risk_fraction": 0.0085,
+    "final_equity_multiple": 576.6270261447476,
+    "cagr_pct": 48.53229991850468,
+    "max_drawdown_pct": -19.139602549902236,
+    "max_loss_streak": 9
+  },
+  "notice": "Historical trade-close simulation; not independent signal or live return validation."
+}

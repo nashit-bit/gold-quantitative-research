@@ -28,6 +28,10 @@ The original strategy, market-data feeds, exact trade times, prices, execution l
 
 ## Research process
 
+![Research workflow: causal-timing audit, corrected benchmark, sanitised ledger and reproducible validation](docs/research-workflow.png)
+
+The diagram distinguishes the private raw-price research from public ledger-level reproducibility. The [editable diagram source](docs/research-workflow.dot) is included.
+
 1. **Reproduce before correcting.** The first replay reproduced 8,133 trades and +2,622.48R, but reproduced two look-ahead errors as well.
 2. **Audit causality.** A pullback was sometimes credited before the decision candle completed; the four-hour filter could read the eventual close of an unfinished bar. Correcting timing and scanner behaviour brought the earlier diagnostic to −14.31R across 7,291 trades. That model was rejected.
 3. **Rebuild the benchmark.** Completed bars, explicitly available inputs and verified spot/futures alignment were used. Contract-roll discontinuities and missing observations were examined.

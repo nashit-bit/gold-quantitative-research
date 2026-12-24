@@ -1,0 +1,28 @@
+digraph G {
+  graph [bgcolor="#F7F8FA", pad="0.25", nodesep="0.33", ranksep="0.48", fontname="DejaVu Sans", label="GOLD RESEARCH  |  FROM CAUSAL AUDIT TO RISK VALIDATION", labelloc=t, labeljust=l, fontsize=16, fontcolor="#263446", dpi=150, splines=polyline];
+  node [shape=box, style="rounded,filled", fillcolor="white", color="#B9C9D8", penwidth=1.4, fontname="DejaVu Sans", fontcolor="#192B3D", fontsize=11, margin="0.15,0.12"];
+  edge [color="#678397", arrowsize=.7, penwidth=1.4,fontname="DejaVu Sans",fontsize=9,fontcolor="#536878"];
+  subgraph cluster_private {
+    label="Historical raw-price research  |  documented, private inputs"; fontname="DejaVu Sans"; fontsize=10; fontcolor="#536878"; style="rounded,filled"; fillcolor="#EDF3F7"; color="#D9E2E9";
+    source [label="Historical spot / futures"];
+    audit [label="Reproduce baseline\nAudit causal timing"];
+    reject [label="Reject failed diagnostic\nLook-ahead corrected",fillcolor="#F7E8E5",color="#D4A49B"];
+    rebuild [label="Rebuild frozen benchmark\nVerify data alignment"];
+    source -> audit; audit -> reject; reject -> rebuild;
+    {rank=same; source; audit; reject; rebuild;}
+  }
+  subgraph cluster_public {
+    label="Public reproducible ledger-level validation"; fontname="DejaVu Sans"; fontsize=10; fontcolor="#536878"; style="rounded,filled"; fillcolor="#EDF3F7"; color="#D9E2E9";
+    ledger [label="Sanitised chronological ledger\n3,911 simulated trades",fillcolor="#DDE6EE"];
+    metric [label="Baseline metrics\nCompounded equity / drawdown"];
+    conc [label="Winner concentration\nCounterfactual omissions"];
+    mc [label="Moving-block bootstrap\nSeeded path resampling"];
+    ledger -> metric; ledger -> conc; ledger -> mc;
+    {rank=same; metric; conc; mc;}
+  }
+  rebuild -> ledger;
+  stress [label="Archived cost and data-gap stress\nResults only — raw inputs excluded",fillcolor="#F7F0DE",color="#D3BE87"];
+  conclusion [label="Report risk gates, failures and limits\nHistorical evidence, not live validation",fillcolor="#E7F0EB",color="#A2BFAE"];
+  rebuild -> stress;
+  metric -> conclusion; conc -> conclusion; mc -> conclusion; stress -> conclusion;
+}
